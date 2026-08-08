@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Star Bakery | Fresh Neighborhood Breads and Pastries</title>
+  <meta name="description" content="North Star Bakery is a neighborhood bakery offering handmade breads, pastries, and cakes with pre-order pickup.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <div class="site-header__brand">
+        <img class="site-logo" src="images/north-star-logo.png"
+             alt="North Star Bakery logo: a wheat sprig inside the outline of a loaf of bread, above the bakery's name"
+             width="480" height="448">
+        <p class="tagline">Handmade daily on Belmont Avenue since 2011</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact and Pre-Orders</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>North Star Bakery</h1>
+
+    <section>
+      <h2>Welcome to the Neighborhood Bakery</h2>
+      <p>
+        North Star Bakery is a small, family-run bakery on Belmont Avenue. Every morning we mix,
+        shape, and bake by hand so that commuters catching the 6:40 train, families picking up a
+        weekend treat, and event planners ordering for a crowd all find something fresh waiting on
+        the shelf. Nothing is shipped in frozen and nothing sits overnight.
+      </p>
+      <p>
+        If you know what you want, you can
+        <a href="contact.html">place a pre-order</a> and pick it up at the counter without waiting
+        in line.
+      </p>
+
+      <picture class="hero">
+        <source media="(min-width: 1000px)" srcset="images/storefront-large.jpg">
+        <source media="(min-width: 600px)" srcset="images/storefront-medium.jpg">
+        <img src="images/storefront-small.jpg"
+             alt="The North Star Bakery front window on Belmont Avenue, its wooden shelves stacked with sourdough boules, baguettes, and pastries behind the glass"
+             width="700" height="418">
+      </picture>
+    </section>
+
+    <section>
+      <h2>Our Signature Offerings</h2>
+      <p>
+        These are the items our regulars come back for. A full list with pricing is on our
+        <a href="products.html">products page</a>.
+      </p>
+      <ul class="highlight-list">
+        <li><strong>North Star Sourdough</strong> &mdash; a 36-hour naturally leavened loaf with a dark, blistered crust.</li>
+        <li><strong>Belmont Morning Buns</strong> &mdash; laminated dough rolled in cinnamon and orange sugar, out of the oven at 6:30 a.m.</li>
+        <li><strong>Honey Rye Sandwich Loaf</strong> &mdash; soft-crumbed rye made with honey from a farm 40 miles north of us.</li>
+        <li><strong>Celebration Cakes</strong> &mdash; single and double layer cakes, available by pre-order with 72 hours' notice.</li>
+      </ul>
+
+      <figure>
+        <img src="images/signature-loaf.jpg"
+             alt="A round North Star Sourdough loaf resting in a checked linen cloth, its dark crust dusted with flour"
+             width="900" height="900">
+        <figcaption>
+          Our North Star Sourdough rests for 36 hours before baking, which gives it the open crumb
+          and mild tang our customers ask for by name.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>This Week's Feature</h2>
+      <p>
+        Every Monday we put one seasonal item on the feature shelf until it sells out. This week it
+        is our <strong>Roasted Pear and Walnut Galette</strong>, made with pears from the Tuesday
+        farmers market two blocks east. Features are limited to about 40 per day and are not
+        available for pre-order, so early mornings are your best chance.
+      </p>
+
+      <picture class="hero">
+        <source media="(min-width: 640px)" srcset="images/feature-large.jpg">
+        <img src="images/feature-small.jpg"
+             alt="Wooden trays of cookies and sugar-topped pastries lined up in the bakery's display case"
+             width="800" height="800">
+      </picture>
+    </section>
+
+    <section>
+      <h2>A Word From Our Bakers</h2>
+      <p>
+        Curious what the bakery sounds like before the doors open? Listen to a short welcome
+        message recorded by our head baker at 4 a.m., just as the first loaves go into the oven.
+      </p>
+      <audio controls src="media/welcome-message.mp3">
+        Your browser does not support the audio element. You can read the same welcome message
+        instead: "Good morning, and thanks for stopping by North Star Bakery. We start mixing at
+        four, the first loaves are out by six, and we bake until we sell out. Come see us on
+        Belmont Avenue."
+      </audio>
+    </section>
+
+    <section>
+      <h2>Hours and Location</h2>
+      <div class="visit-panel">
+        <div>
+          <h3>Find Us</h3>
+          <address>
+            North Star Bakery<br>
+            412 Belmont Avenue<br>
+            Riverside, MN 55402<br>
+            Phone: <a href="tel:+15555550142">(555) 555-0142</a><br>
+            Email: <a href="mailto:hello@northstarbakery.example">hello@northstarbakery.example</a>
+          </address>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <ul>
+            <li>Tuesday through Friday: 6:30 a.m. to 4:00 p.m.</li>
+            <li>Saturday and Sunday: 7:00 a.m. to 2:00 p.m.</li>
+            <li>Monday: closed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact and Pre-Orders</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

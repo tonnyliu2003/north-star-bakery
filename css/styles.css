@@ -1,0 +1,794 @@
+/* ==========================================================================
+   North Star Bakery — visual design system
+   Touchstone 3: Visual Design and Responsive Layout
+
+   Written mobile-first. Base rules describe the narrow-screen layout;
+   the two media queries at the bottom of each block widen it.
+
+   Palette: 4 colors, sampled from the bakery's own logo.
+   Type:    2 families — Bitter (headings) and Source Sans 3 (body).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* The four brand colors. Flour and Crust are lifted from the logo
+     artwork; Ember is the logo's wheat tan darkened until it cleared
+     WCAG AA (4.99:1) against the cream page background. */
+  --flour: #FBF7F0;   /* page background          */
+  --crust: #6B4A38;   /* headings, footer, labels */
+  --ember: #A3571C;   /* links, buttons, accents  */
+  --ink:   #241F1B;   /* body text                */
+
+  /* Hairlines and panels are transparent tints of --crust, not new
+     colors, so the palette stays at four. */
+  --rule:        rgba(107, 74, 56, 0.22);
+  --rule-strong: rgba(107, 74, 56, 0.42);
+  --panel:       rgba(107, 74, 56, 0.05);
+  --shadow:      0 1px 3px rgba(36, 31, 27, 0.10);
+
+  --font-heading: "Bitter", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius: 0.5rem;
+  --measure: 65ch;    /* comfortable line length for reading */
+  --page-width: 68rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Base elements
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--flour);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  color: var(--crust);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-5);
+  letter-spacing: -0.01em;
+}
+
+/* Each h2 is introduced by a short Ember rule, which gives every section
+   the same visual "start here" marker without adding a fifth color. */
+h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-4);
+}
+
+h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: var(--space-3);
+  background-color: var(--ember);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+}
+
+p,
+li {
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--ember);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--crust);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* One focus treatment for every interactive element on the site. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Keyboard users land here first and can jump straight past the nav. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--ember);
+  color: var(--flour);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Page shell
+   -------------------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+main {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+main > section {
+  margin-bottom: var(--space-7);
+}
+
+main > section:last-child {
+  margin-bottom: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Header and navigation  [FLEXBOX 1 and 2]
+
+   The header stays light because the logo artwork is brown on a
+   transparent ground — it would disappear on a dark bar.
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  background-color: var(--flour);
+  border-top: 4px solid var(--ember);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* FLEXBOX 1: stacked and centered on phones, logo-left / nav-right on
+   wider screens. */
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  text-align: center;
+}
+
+.site-header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.site-logo {
+  width: 96px;
+  height: auto;
+}
+
+.tagline {
+  margin: 0;
+  max-width: none;
+  color: var(--crust);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+/* FLEXBOX 2: nav links stack into full-width rows on phones so each one
+   is an easy tap target, then sit on a single line on wider screens. */
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.site-nav li {
+  max-width: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  color: var(--crust);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav li:first-child a {
+  border-top: 1px solid var(--rule);
+}
+
+.site-nav a:hover {
+  color: var(--ember);
+  background-color: var(--panel);
+}
+
+/* The current page is already marked up with aria-current="page" for
+   screen readers, so the visual state is driven off that same attribute
+   instead of a duplicate class. */
+.site-nav a[aria-current="page"] {
+  color: var(--ember);
+  background-color: var(--panel);
+  box-shadow: inset 3px 0 0 var(--ember);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Content blocks
+   -------------------------------------------------------------------------- */
+
+.hero {
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Photographs are capped in height and cropped from the centre. Several of
+   the bakery's images are square, and at full container width a square
+   photo is taller than the viewport — it would push the text off screen. */
+.hero img,
+.section-image,
+figure img {
+  width: 100%;
+  max-height: 32rem;
+  object-fit: cover;
+}
+
+figure {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background-color: var(--panel);
+  border-left: 4px solid var(--ember);
+  border-radius: var(--radius);
+}
+
+figure img {
+  border-radius: calc(var(--radius) - 2px);
+}
+
+figcaption {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+  color: var(--crust);
+  font-size: 0.9375rem;
+}
+
+.section-image {
+  margin: var(--space-5) 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.highlight-list {
+  padding-left: var(--space-5);
+}
+
+.highlight-list li {
+  margin-bottom: var(--space-2);
+}
+
+audio {
+  width: 100%;
+  max-width: 32rem;
+  margin-top: var(--space-4);
+}
+
+video {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-4);
+  border-radius: var(--radius);
+  background-color: var(--ink);
+}
+
+address {
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.note {
+  padding: var(--space-4);
+  background-color: var(--panel);
+  border-left: 4px solid var(--ember);
+  border-radius: var(--radius);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Card lists  [FLEXBOX 3]
+
+   Products on products.html and staff bios on about.html share one
+   component. flex-wrap plus a fixed flex-basis lets the cards reflow on
+   their own; the media queries below pin the count to 2 and then 3.
+   -------------------------------------------------------------------------- */
+
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+}
+
+/* flex-grow stays 0 so a row that is not full — the fourth bread, say —
+   keeps its column width instead of stretching across the whole row. */
+.card {
+  flex: 0 1 100%;
+  padding: var(--space-4);
+  background-color: var(--flour);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ember);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-role {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--crust);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.price {
+  display: inline-block;
+  color: var(--ember);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Form  [FLEXBOX 5 and 6]
+   -------------------------------------------------------------------------- */
+
+form {
+  max-width: 44rem;
+}
+
+fieldset {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background-color: var(--flour);
+}
+
+legend {
+  padding: 0 var(--space-2);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--crust);
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.625rem var(--space-3);
+  background-color: var(--panel);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--ember);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Radio rows: the control and its label sit together on one line. */
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.choice:last-child {
+  margin-bottom: 0;
+}
+
+.choice input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.25rem 0 0;
+  accent-color: var(--ember);
+  flex-shrink: 0;
+}
+
+.choice label {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.field-help {
+  display: block;
+  max-width: var(--measure);
+  margin-top: var(--space-1);
+  color: var(--crust);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* FLEXBOX 5: pickup date, time and quantity stack on phones and share a
+   row once there is space for them. */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-row .field {
+  flex: 1 1 0;
+  margin-bottom: 0;
+}
+
+/* FLEXBOX 6 */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  max-width: none;
+}
+
+.btn {
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--ember);
+  color: var(--flour);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--crust);
+  color: var(--crust);
+}
+
+.btn--ghost:hover {
+  background-color: var(--panel);
+}
+
+.btn:hover {
+  filter: brightness(0.92);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Visit panel  [FLEXBOX 7]
+   -------------------------------------------------------------------------- */
+
+.visit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.visit-panel > div {
+  flex: 1 1 0;
+  padding: var(--space-4);
+  background-color: var(--panel);
+  border-radius: var(--radius);
+}
+
+.visit-panel h3 {
+  margin-top: 0;
+}
+
+.visit-panel ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Footer  [FLEXBOX 4]
+
+   The dark bar the light header deliberately isn't — it closes the page
+   and repeats the navigation.
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: var(--space-8);
+  padding: var(--space-6) 0;
+  background-color: var(--crust);
+  color: var(--flour);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  max-width: none;
+  font-size: 0.9375rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer li {
+  max-width: none;
+}
+
+.site-footer a {
+  color: var(--flour);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  color: var(--flour);
+  text-decoration: none;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--flour);
+}
+
+
+/* ==========================================================================
+   10. Medium screens and up — 40rem / 640px
+
+   The single biggest change: navigation stops being a stacked list of
+   full-width rows and becomes a horizontal bar beside the logo.
+   ========================================================================== */
+
+@media (min-width: 40rem) {
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  h1 { font-size: 2.125rem; }
+  h2 { font-size: 1.5rem; }
+
+  main {
+    padding: var(--space-7) var(--space-5) var(--space-8);
+  }
+
+  .wrap {
+    padding: 0 var(--space-5);
+  }
+
+  /* FLEXBOX 1, widened */
+  .site-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+    text-align: left;
+  }
+
+  .site-header__brand {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .site-logo {
+    width: 120px;
+  }
+
+  /* FLEXBOX 2, widened: rows become an inline row of links */
+  .site-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-5);
+    width: auto;
+  }
+
+  .site-nav a {
+    padding: var(--space-1) 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .site-nav li:first-child a {
+    border-top: 0;
+  }
+
+  .site-nav a:hover {
+    background-color: transparent;
+    border-bottom-color: var(--rule-strong);
+  }
+
+  .site-nav a[aria-current="page"] {
+    background-color: transparent;
+    border-bottom-color: var(--ember);
+    box-shadow: none;
+  }
+
+  /* FLEXBOX 3: two cards per row */
+  .card {
+    flex: 0 1 calc(50% - var(--space-5) / 2);
+  }
+
+  /* FLEXBOX 5: date, time and quantity share a line */
+  .form-row {
+    flex-direction: row;
+  }
+
+  /* FLEXBOX 4: copyright left, footer nav right */
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .site-footer ul {
+    justify-content: flex-end;
+  }
+
+  figure {
+    padding: var(--space-5);
+  }
+}
+
+
+/* ==========================================================================
+   11. Large screens and up — 64rem / 1024px
+   ========================================================================== */
+
+@media (min-width: 64rem) {
+
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.25rem; }
+
+  /* FLEXBOX 3: three cards per row */
+  .card {
+    flex: 0 1 calc(33.3333% - var(--space-5) * 2 / 3);
+  }
+
+  /* FLEXBOX 7: address and hours sit side by side */
+  .visit-panel {
+    flex-direction: row;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Accessibility preference
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

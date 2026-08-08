@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact and Pre-Orders | North Star Bakery</title>
+  <meta name="description" content="Place a pre-order or send an inquiry to North Star Bakery, and find our hours and location.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <div class="site-header__brand">
+        <img class="site-logo" src="images/north-star-logo.png"
+             alt="North Star Bakery logo: a wheat sprig inside the outline of a loaf of bread, above the bakery's name"
+             width="480" height="448">
+        <p class="tagline">Handmade daily on Belmont Avenue since 2011</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Contact and Pre-Orders</h1>
+
+    <p class="note">
+      Use the form below to reserve items for pickup or to ask us a question. We reply to every
+      request by email within one business day. Celebration cakes and catering trays need at least
+      72 hours' notice; large event orders need one week.
+    </p>
+
+    <section>
+      <h2>Pre-Order and Inquiry Form</h2>
+
+      <form action="/submit-preorder" method="post">
+
+        <fieldset>
+          <legend>Your Contact Information</legend>
+
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="full-name" required
+                   minlength="2" maxlength="60" autocomplete="name"
+                   placeholder="Marisol Reyes">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required
+                   autocomplete="email" placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input type="tel" id="phone" name="phone"
+                   pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                   autocomplete="tel"
+                   aria-describedby="phone-help"
+                   placeholder="555-555-0142">
+            <span class="field-help" id="phone-help">Format: 555-555-0142. We only call if we have a question about your order.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Request Type</legend>
+
+          <div class="choice">
+            <input type="radio" id="type-preorder" name="request-type" value="preorder" required checked>
+            <label for="type-preorder">Pre-order for pickup</label>
+          </div>
+
+          <div class="choice">
+            <input type="radio" id="type-cake" name="request-type" value="cake">
+            <label for="type-cake">Celebration cake (72 hours' notice)</label>
+          </div>
+
+          <div class="choice">
+            <input type="radio" id="type-catering" name="request-type" value="catering">
+            <label for="type-catering">Event or catering tray (one week's notice)</label>
+          </div>
+
+          <div class="choice">
+            <input type="radio" id="type-question" name="request-type" value="question">
+            <label for="type-question">General question</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pickup Details</legend>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="pickup-date">Requested pickup date</label>
+              <input type="date" id="pickup-date" name="pickup-date" required
+                     min="2026-08-08" aria-describedby="pickup-date-help">
+              <span class="field-help" id="pickup-date-help">We are closed Mondays. Please choose Tuesday through Sunday.</span>
+            </div>
+
+            <div class="field">
+              <label for="pickup-time">Preferred pickup time</label>
+              <input type="time" id="pickup-time" name="pickup-time"
+                     min="06:30" max="16:00" aria-describedby="pickup-time-help">
+              <span class="field-help" id="pickup-time-help">Between 6:30 a.m. and 4:00 p.m. on weekdays, or 7:00 a.m. and 2:00 p.m. on weekends.</span>
+            </div>
+
+            <div class="field">
+              <label for="quantity">Number of items</label>
+              <input type="number" id="quantity" name="quantity" min="1" max="200" step="1" value="1" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Order Details</legend>
+
+          <div class="field">
+            <label for="item-details">What would you like to order?</label>
+            <textarea id="item-details" name="item-details" rows="5" cols="50" required
+                      minlength="10" maxlength="800"
+                      placeholder="Example: one North Star Sourdough, six Belmont Morning Buns, and one 9 inch double layer chocolate cake reading Happy Retirement Ben."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="allergy-notes">Allergy or dietary notes</label>
+            <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="50" maxlength="400"
+                      aria-describedby="allergy-help"
+                      placeholder="Example: severe tree nut allergy for one guest."></textarea>
+            <span class="field-help" id="allergy-help">Our kitchen handles wheat, dairy, eggs, tree nuts, and sesame, so we cannot guarantee an allergen-free item. Telling us here means your notes go straight to the baker.</span>
+          </div>
+        </fieldset>
+
+        <p class="button-row">
+          <button class="btn btn--primary" type="submit">Send Pre-Order Request</button>
+          <button class="btn btn--ghost" type="reset">Clear Form</button>
+        </p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Visit the Bakery</h2>
+
+      <img class="section-image" src="images/bakery-counter.jpg"
+           alt="The bakery's front window seen from the sidewalk, with loaves and pastries stacked on the shelves inside"
+           width="900" height="888">
+
+      <div class="visit-panel">
+        <div>
+          <h3>Find Us</h3>
+          <address>
+            North Star Bakery<br>
+            412 Belmont Avenue<br>
+            Riverside, MN 55402<br>
+            Phone: <a href="tel:+15555550142">(555) 555-0142</a><br>
+            Email: <a href="mailto:hello@northstarbakery.example">hello@northstarbakery.example</a>
+          </address>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <ul>
+            <li>Tuesday through Friday: 6:30 a.m. to 4:00 p.m.</li>
+            <li>Saturday and Sunday: 7:00 a.m. to 2:00 p.m.</li>
+            <li>Monday: closed</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Parking and Access</h3>
+      <p>
+        Street parking is available on Belmont Avenue and on Third Street. The Belmont bus stop is
+        directly in front of the bakery. Our entrance is step-free and the front door is 36 inches
+        wide.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact and Pre-Orders</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
