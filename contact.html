@@ -32,6 +32,11 @@
           <li><a href="contact.html" aria-current="page">Contact and Pre-Orders</a></li>
         </ul>
       </nav>
+
+      <a class="pickup-badge" href="contact.html" hidden>
+        <span class="pickup-badge__count">0</span>
+        <span class="pickup-badge__label">saved</span>
+      </a>
     </div>
   </header>
 
@@ -46,6 +51,9 @@
 
     <section>
       <h2>Pre-Order and Inquiry Form</h2>
+
+      <p id="prefill-note" class="prefill-note" hidden></p>
+      <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
 
       <form action="/submit-preorder" method="post">
 
@@ -202,5 +210,8 @@
     </div>
   </footer>
 
+  <script src="js/nsb-data.js"></script>
+  <script src="js/pickup-list.js"></script>
+  <script src="js/contact-form.js"></script>
 </body>
 </html>

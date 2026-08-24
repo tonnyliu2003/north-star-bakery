@@ -32,6 +32,11 @@
           <li><a href="contact.html">Contact and Pre-Orders</a></li>
         </ul>
       </nav>
+
+      <a class="pickup-badge" href="contact.html" hidden>
+        <span class="pickup-badge__count">0</span>
+        <span class="pickup-badge__label">saved</span>
+      </a>
     </div>
   </header>
 
@@ -52,7 +57,7 @@
            width="900" height="900">
 
       <div class="card-list">
-        <article class="card">
+        <article class="card" data-product-id="sourdough">
           <h3>North Star Sourdough <span class="price">$8.00</span></h3>
           <p>
             Our 36-hour naturally leavened loaf. Flour, water, salt, and our house starter, nothing
@@ -60,7 +65,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="honey-rye">
           <h3>Honey Rye Sandwich Loaf <span class="price">$7.50</span></h3>
           <p>
             A soft, sliceable rye sweetened with honey from Larkfield Apiary. Holds up well to
@@ -68,7 +73,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="batard">
           <h3>Seeded Country Batard <span class="price">$8.50</span></h3>
           <p>
             Sunflower, flax, and sesame seeds folded through a wheat and whole-grain dough, then
@@ -76,7 +81,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="baguette">
           <h3>Weekend Baguettes <span class="price">$4.00 each</span></h3>
           <p>
             Baked Saturday and Sunday mornings only. Best the day you buy them, which is exactly
@@ -100,7 +105,7 @@
       </figure>
 
       <div class="card-list">
-        <article class="card">
+        <article class="card" data-product-id="morning-bun">
           <h3>Belmont Morning Buns <span class="price">$4.25</span></h3>
           <p>
             Laminated dough rolled with cinnamon and orange sugar. Our most requested item and the
@@ -108,7 +113,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="croissant">
           <h3>Butter Croissants <span class="price">$3.75</span></h3>
           <p>
             Three-day process, European butter, and nothing to hide. Also available as almond
@@ -116,7 +121,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="scone">
           <h3>Seasonal Scones <span class="price">$3.50</span></h3>
           <p>
             The fruit changes with what is available at the Tuesday farmers market two blocks east.
@@ -130,7 +135,7 @@
       <h2>Celebration Cakes (Pre-Order)</h2>
 
       <div class="card-list">
-        <article class="card">
+        <article class="card" data-product-id="cake-single">
           <h3>Single Layer, 8 inch <span class="price">$34.00</span></h3>
           <p>
             Serves 8 to 10. Choose vanilla bean, chocolate, or lemon poppy seed with buttercream or
@@ -138,7 +143,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="cake-double">
           <h3>Double Layer, 9 inch <span class="price">$58.00</span></h3>
           <p>
             Serves 16 to 20. Popular for birthdays, retirements, and office celebrations. Simple
@@ -146,7 +151,7 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="card" data-product-id="catering">
           <h3>Event and Catering Trays <span class="price">from $45.00</span></h3>
           <p>
             Mixed pastry trays and sliced bread baskets for meetings, showers, and receptions.
@@ -160,6 +165,17 @@
         <a href="contact.html">contact and pre-order page</a> and we will confirm by email within
         one business day.
       </p>
+    </section>
+
+    <section>
+      <h2>Reserve Your Items</h2>
+      <p>
+        Add anything above to your pickup list and it will wait here, even if you close the
+        page. When you are ready, take the list straight to the pre-order form and we will
+        have it prepared for the day you choose.
+      </p>
+
+      <div id="pickup-panel" class="pickup-panel"></div>
     </section>
 
     <section>
@@ -186,5 +202,7 @@
     </div>
   </footer>
 
+  <script src="js/nsb-data.js"></script>
+  <script src="js/pickup-list.js"></script>
 </body>
 </html>

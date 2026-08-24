@@ -39,6 +39,32 @@ fallback stack.
 (`40rem` and `64rem`). The clearest example is the product card list, which
 runs one column on a phone, two on a tablet, and three on a desktop.
 
+## Interactivity
+
+Three plain scripts, loaded in order, no framework and no build step:
+
+| File | Responsibility |
+| --- | --- |
+| `js/nsb-data.js` | The product catalogue, the pickup list, and every `localStorage` read/write |
+| `js/pickup-list.js` | The "Add to pickup list" buttons, the live list panel, and the header badge |
+| `js/contact-form.js` | Pre-filling the pre-order form and validating it before submission |
+
+**The pickup list** is the feature. Add items on the products page and they
+persist in `localStorage`; a badge in the header shows the count on every
+page, and the pre-order form on `contact.html` is pre-filled from the saved
+list. The request type is *derived* from what is on the list — add a cake and
+"Celebration cake" selects itself, along with the matching 72-hour notice
+warning.
+
+**Validation** runs six checks with messages written for this bakery, the
+most specific being that a pickup date cannot fall on a Monday because the
+shop is closed. `form.noValidate` is set *from JavaScript*, so the
+`required` / `type` / `pattern` attributes in the markup stay as the
+fallback for anyone whose JavaScript does not run.
+
+These are deliberately plain scripts rather than ES modules, so the site
+still works when opened straight from disk over `file://`.
+
 ## Running it locally
 
 No build step — it is static HTML and CSS.
