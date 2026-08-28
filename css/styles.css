@@ -804,6 +804,13 @@ textarea {
    only signal.
    ========================================================================== */
 
+/* The hidden attribute must win over the display rule below — a class
+   selector out-specifies the browser's own [hidden] { display: none },
+   so without this the empty badge stays visible reading "0 saved". */
+.pickup-badge[hidden] {
+  display: none;
+}
+
 .pickup-badge {
   display: inline-flex;
   align-items: center;
